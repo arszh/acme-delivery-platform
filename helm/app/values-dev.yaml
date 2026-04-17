@@ -1,8 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/acme-tickets/acme-tickets
-  tag: "main"
+  repository: ghcr.io/arszh/acme-tickets
+  tag: "sha-49d03eda934b0b8e04bc7a5f63b5000cca42c46e"
 
 app:
   env: dev
