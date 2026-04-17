@@ -1,0 +1,15 @@
+{
+  "name": "acme-tickets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acme Tickets sample service used by the DevOps platform.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "UNLICENSED"
+}

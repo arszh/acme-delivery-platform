@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/acme-tickets/acme-tickets
+  tag: "main"
+
+app:
+  env: stage
+
+ingress:
+  hosts:
+    - host: tickets.stage.acme.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 150m
+    memory: 192Mi
+  limits:
+    cpu: 750m
+    memory: 768Mi

@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: acme-tickets-dev
+  namespace: argocd
+  labels:
+    acme.io/environment: dev
+spec:
+  project: acme-platform
+  source:
+    repoURL: https://github.com/acme-tickets/acme-delivery-platform.git
+    targetRevision: main
+    path: helm/app
+    helm:
+      releaseName: acme-tickets-dev
+      valueFiles:
+        - values.yaml
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: acme-tickets-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

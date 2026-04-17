@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: acme-platform
+  namespace: argocd
+spec:
+  description: Acme Tickets platform workloads.
+  sourceRepos:
+    - https://github.com/acme-tickets/acme-delivery-platform.git
+    - https://github.com/acme-tickets/acme-platform-operations.git
+  destinations:
+    - namespace: acme-tickets-dev
+      server: https://kubernetes.default.svc
+    - namespace: acme-tickets-stage
+      server: https://kubernetes.default.svc
+    - namespace: acme-tickets-prod
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
